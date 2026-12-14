@@ -27,7 +27,11 @@ h1, h2, h3, .wordmark { font-family: var(--font-display); font-weight: 800; }
 .hero--court > .hero__bg { background: var(--bg); }
 /* the photo sits a little lower than the screen's top and fades into the dark there, so the name
    clears the players' faces (the same dark as the photo's own back wall) */
-.hero--court > .hero__bg img { position: absolute; left: 0; top: var(--drop, 23%); width: 100%; height: 100%; max-width: none;
+/* the name's size follows the text column (which stops at --container), so it stays one line on wide screens;
+   the photo drops so the man's head sits about 60px under the name's foot at any width and height
+   (his cap is ~9.7% down the photo; the photo's drawn height is the larger of the hero's height and 2/3 of its width) */
+.hero--court { --hfs: min(240px, calc(min(100vw - 2 * var(--gut), var(--container)) / 8.6)); }
+.hero--court > .hero__bg img { position: absolute; left: 0; top: var(--drop, calc(115px + 0.84 * var(--hfs) + 60px - 0.097 * max(100%, 66.667vw))); width: 100%; height: 100%; max-width: none;
   object-fit: cover; object-position: 50% 0%; display: block;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
 /* dark at the top for the bar and the name, dark at the foot for the words and buttons */
@@ -38,7 +42,7 @@ h1, h2, h3, .wordmark { font-family: var(--font-display); font-weight: 800; }
 .hero-court { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); height: 100%; }
 .hero .hero-court__title {
   margin: 0; color: #fff; text-align: center; text-transform: uppercase;
-  font-size: clamp(64px, calc((100vw - 2 * var(--gut)) / 8.6), 240px); line-height: 0.84; letter-spacing: -0.005em;
+  font-size: max(64px, var(--hfs)); line-height: 0.84; white-space: nowrap; letter-spacing: -0.005em;
   text-wrap: balance; text-shadow: 0 2px 30px rgb(0 0 0 / 0.25);
 }
 .hero-court__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
@@ -59,7 +63,7 @@ h1, h2, h3, .wordmark { font-family: var(--font-display); font-weight: 800; }
   .nav:not(.is-open) .nav__actions { display: none; }   /* the hero holds the main button on a phone */
   .nav.nav--over:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
   .hero__shade { background: linear-gradient(180deg, rgb(11 13 17 / 0.8) 0%, rgb(11 13 17 / 0.15) 30%, rgb(11 13 17 / 0) 45%, rgb(11 13 17 / 0.5) 66%, rgb(11 13 17 / 0.92) 100%); }
-  .hero .hero-court__title { font-size: clamp(56px, 23vw, 104px); }
+  .hero .hero-court__title { font-size: clamp(56px, 23vw, 104px); white-space: normal; }
   .hero-court__title > span { display: block; }
   .hero-court__foot { grid-template-columns: minmax(0, 1fr) 104px; column-gap: var(--s-4); }
   .hero-court__copy { grid-column: 1 / -1; grid-row: 2; }
