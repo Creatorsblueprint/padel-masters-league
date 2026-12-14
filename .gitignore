@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+
+# Internal notes, client PDF and third-party inspo, not for the repo
+docs/
+.taste-skill/
+shots/
+.claude/

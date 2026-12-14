@@ -1,0 +1,258 @@
+---
+// One-page site. Every word and photo comes from src/content/site.js; styles in public/site.css
+// (the taste-skill kit in public/assets is never edited).
+//
+// Redesign round 2, built in checkpoints. Checkpoint 3: the whole page.
+// Hero follows docs/inspo/1-karca-club-hero.jpg: full-screen photo, the name set huge over it,
+// a transparent bar, two small buttons bottom-left, a small photo card bottom-right.
+import Base from '../layouts/Base.astro';
+import { site, nav } from '../content/site.js';
+
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Padel Masters League')}`;
+const { hero, league, path, teams, gallery, rules, table, contact } = site;
+const year = new Date().getFullYear();
+const img = (id, w) => `/img/${id}-${w}.webp`;
+---
+<Base>
+  <header class="nav nav--over" data-over>
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a class="nav__logo wordmark" href="#top">{site.shortName}</a>
+      <nav class="nav__links" aria-label="Main">
+        {nav.map((item) => <div class="nav__item"><a class="nav__link" href={item.href}>{item.label}</a></div>)}
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href={mailto}>{site.mainAction}</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero hero--court" data-enter aria-labelledby="hero-h">
+      <picture class="hero__bg">
+        <source media="(max-width: 639px)" srcset={hero.image.phone} sizes="100vw" />
+        <img src={hero.image.src} srcset={hero.image.srcset} sizes="100vw" alt={hero.image.alt}
+          width="2400" height="1600" fetchpriority="high" data-source="stand-in" data-subject="padel players" />
+      </picture>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-text hero-court">
+          <h1 id="hero-h" class="hero-court__title"><span>Padel Masters</span> <span>League</span></h1>
+          <div class="hero-court__foot">
+            <div class="hero-court__copy">
+              <p class="hero__lead">{hero.lead}</p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href={mailto}>{site.mainAction}</a>
+                <a class="btn btn--secondary" href={hero.secondary.href}>{hero.secondary.label}</a>
+              </div>
+            </div>
+            <div class="hero-court__card">
+              <img src={hero.inset.src} srcset={hero.inset.srcset} sizes="(min-width: 1024px) 220px, 160px"
+                width="640" height="800" alt={hero.inset.alt} data-source="stand-in" data-subject="padel ball" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE LEAGUE IN NUMBERS: a bento of four figures and two photos (Padel Social, inspo 2 and 5) -->
+    <section class="section" id="league" aria-labelledby="league-h">
+      <div class="wrap numbers-wrap">
+        <div class="numbers__head">
+          <h2 id="league-h">{league.title}</h2>
+          <p>{league.line}</p>
+        </div>
+        <div class="bento numbers">
+          {league.figures.map((f, i) => (
+            <div class={`tile tile--${['accent', 'plain', 'court', 'plain'][i]} numbers__${'abcd'[i]}`}>
+              <p class="tile__value">{f.value}</p>
+              <p class="tile__label">{f.label}</p>
+            </div>
+          ))}
+          <div class="bento__photo numbers__tall">
+            <img src={league.photoTall.src} srcset={league.photoTall.srcset} sizes="(min-width: 1024px) 520px, 100vw"
+              width="1100" height="1650" alt={league.photoTall.alt} loading="lazy" data-source="stand-in" data-subject="padel player" />
+          </div>
+          <div class="bento__photo numbers__wide">
+            <img src={league.photoWide.src} srcset={league.photoWide.srcset} sizes="(min-width: 1024px) 420px, 100vw"
+              width="1100" height="733" alt={league.photoWide.alt} loading="lazy" data-source="stand-in" data-subject="padel rackets" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE PATH TO THE TITLE: four steps over one wide venue photo (Padel Social "Where we play", inspo 6) -->
+    <section class="section" id="path" aria-labelledby="path-h">
+      <div class="wrap">
+        <div class="path">
+          <img class="path__bg" src={path.photo.src} srcset={path.photo.srcset} sizes="(min-width: 1440px) 1280px, 100vw"
+            width="2400" height="1800" alt={path.photo.alt} loading="lazy" data-source="stand-in" data-subject="padel venue" />
+          <div class="path__shade" aria-hidden="true"></div>
+          <h2 id="path-h" class="path__title">{path.title}</h2>
+          <ol class="path__steps">
+            {path.steps.map((st) => (
+              <li class="path__step">
+                <p class="path__when">{st.when}</p>
+                <h3 class="path__name">{st.name}</h3>
+                <p class="path__text">{st.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE EIGHT TEAMS: the court-blue band; one squad photo beside eight team tiles -->
+    <section class="section ground-court" id="teams" aria-labelledby="teams-h">
+      <div class="wrap teams-wrap">
+        <div class="sec-head">
+          <h2 id="teams-h">{teams.title}</h2>
+          <p>{teams.line}</p>
+        </div>
+        <div class="bento teams">
+          <div class="bento__photo teams__photo">
+            <img src={teams.photo.src} srcset={teams.photo.srcset} sizes="(min-width: 1024px) 420px, 100vw"
+              width="1100" height="1955" alt={teams.photo.alt} loading="lazy" data-source="stand-in" data-subject="padel players" />
+          </div>
+          <ol class="teams__list">
+            {teams.list.map((t) => (
+              <li class="team"><span class="team__code" aria-hidden="true">{t.code}</span><span class="team__name">{t.name}</span><span class="team__style">{t.style}</span></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ON COURT: four photo columns drifting up and down, nearly full width (Padel Social gallery).
+         CSS only; the loop pauses on hover, focus or its button, and rests under reduced motion. -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-h">
+      <div class="gallery__wrap">
+        <h2 id="gallery-h" class="sr-only">{gallery.title}</h2>
+        <div class="drift" data-drift>
+          {gallery.columns.map((col, i) => (
+            <div class={`drift__col${i % 2 ? ' drift__col--down' : ''}`} style={`--drift-dur: ${[56, 70, 62, 76][i]}s`}>
+              <div class="drift__track">
+                {[0, 1].map((copy) => col.map(([id, alt]) => (
+                  <img src={img(id, 640)} srcset={`${img(id, 360)} 360w, ${img(id, 640)} 640w`} sizes="(min-width: 1024px) 25vw, 50vw"
+                    width="640" height="800" alt={copy ? '' : alt} aria-hidden={copy ? 'true' : undefined} loading="lazy" decoding="async"
+                    data-source="stand-in" data-subject="padel" />
+                )))}
+              </div>
+            </div>
+          ))}
+          <button class="drift__toggle" type="button" data-drift-toggle aria-pressed="false" aria-label="Pause the moving photos">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect class="i-pause" x="4" y="3" width="3" height="10" rx="1" /><rect class="i-pause" x="9" y="3" width="3" height="10" rx="1" /><path class="i-play" d="M5 3l8 5-8 5z" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCH RULES: the three that matter most; the rest behind "Full rules" -->
+    <section class="section rules" id="rules" aria-labelledby="rules-h">
+      <div class="wrap rules-wrap">
+        <h2 id="rules-h">{rules.title}</h2>
+        <ul class="rules__top">
+          {rules.top.map((r) => <li class="tile tile--plain"><span class="rules__name">{r.name}</span><span class="rules__value">{r.value}</span></li>)}
+        </ul>
+        <details class="rules__more">
+          <summary>Full rules</summary>
+          <ul class="rules__list">
+            {rules.more.map((r) => <li><span class="rules__name">{r.name}</span><span class="rules__value">{r.value}</span></li>)}
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- THE LEAGUE TABLE: standings before day 2, tie-breakers and the final four -->
+    <section class="section" id="table" aria-labelledby="table-h">
+      <div class="wrap table-wrap">
+        <div class="sec-head">
+          <h2 id="table-h">{table.title}</h2>
+          <p>{table.line}</p>
+        </div>
+        <div class="bento standings-bento">
+          <div class="tile tile--plain standings">
+            <table>
+              <caption class="sr-only">League table before the first fixture</caption>
+              <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">P</th><th scope="col">W</th><th scope="col">L</th><th scope="col">Pts</th></tr></thead>
+              <tbody>
+                {teams.list.map((t, i) => (
+                  <tr class={i < 4 ? 'is-top' : ''}><td>{i + 1}</td><th scope="row"><span class="standings__code">{t.code}</span> {t.name}</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="tile tile--plain tiebreaks">
+            <h3>Tie-breakers, in order</h3>
+            <ol>{table.tiebreaks.map((t) => <li><span>{t.name}</span> <span class="tiebreaks__how">{t.text}</span></li>)}</ol>
+          </div>
+          <div class="tile tile--court final-four">
+            <h3>The final four</h3>
+            <div class="final-four__semis">
+              {table.bracket.map(([a, b]) => <p class="final-four__match"><span>{a}</span> v <span>{b}</span></p>)}
+            </div>
+            <p class="final-four__final">Final</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT: one photo beside the question and the main button (Padel Social contact) -->
+    <section class="section" id="contact" aria-labelledby="contact-h">
+      <div class="wrap contact-wrap">
+        <div class="bento__photo contact__photo">
+          <img src={contact.photo.src} srcset={contact.photo.srcset} sizes="(min-width: 1024px) 60vw, 100vw"
+            width="1600" height="1067" alt={contact.photo.alt} loading="lazy" data-source="stand-in" data-subject="padel player" />
+        </div>
+        <div class="contact__text">
+          <h2 id="contact-h">{contact.title}</h2>
+          <p>{contact.text}</p>
+          <a class="btn btn--primary btn--big" href={mailto}>{site.mainAction}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p class="site-foot__mark" aria-hidden="true">Padel Masters League</p>
+      <div class="site-foot__row">
+        <nav class="site-foot__links" aria-label="Footer">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href={mailto}>{site.mainAction}</a>
+        </nav>
+      </div>
+      <div class="site-foot__legal">
+        <span>© {year} {site.name}</span>
+        <a href="/credits/">Photo credits</a>
+        <a href={site.credit.url} rel="noopener">{site.credit.label}</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- the bar is see-through over the hero and turns solid once the page scrolls -->
+  <script is:inline>
+    (() => {
+      const bar = document.querySelector('.nav[data-over]');
+      if (!bar) return;
+      const set = () => bar.toggleAttribute('data-solid', scrollY > 24);
+      set(); addEventListener('scroll', set, { passive: true });
+    })();
+    // the photo columns: the button pauses them; they only run while on screen
+    (() => {
+      const d = document.querySelector('[data-drift]');
+      if (!d) return;
+      const btn = d.querySelector('[data-drift-toggle]');
+      btn.addEventListener('click', () => {
+        const paused = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(paused));
+        btn.setAttribute('aria-label', paused ? 'Play the moving photos' : 'Pause the moving photos');
+        d.toggleAttribute('data-paused', paused);
+      });
+      new IntersectionObserver(([e]) => d.classList.toggle('is-live', e.isIntersecting)).observe(d);
+    })();
+  </script>
+</Base>

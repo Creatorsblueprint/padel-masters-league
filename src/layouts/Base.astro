@@ -1,0 +1,59 @@
+---
+// Page shell: <head>, SEO/share tags, fonts, the design-kit styles (public/assets) and the site's own CSS.
+// The kit files in /public/assets come from the taste-skill design system: don't edit them, override in /site.css.
+import { site } from '../content/site.js';
+
+const { title = site.title, description = site.description, bodyClass = '' } = Astro.props;
+// og:image needs an absolute URL; astro.config.mjs `site` is a placeholder until the domain is confirmed.
+const ogImage = new URL('/share.jpg', Astro.site).href;
+---
+<!doctype html>
+<html lang="en" data-tone="dark" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0d11" />
+    {site.domain && <link rel="canonical" href={`https://${site.domain}/`} />}
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="service" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <style is:inline>
+      :root {
+        /* from the photographs: near-black, deep court blue, ball yellow-green (the one accent) */
+        --p-bg: #0b0d11; --p-surface: #151922; --p-ink: #f3f5ef; --p-muted: #a9b0ba;
+        --p-accent: #d4ec3a; --p-accent-ink: #0b0d11; --p-action: #d4ec3a; --p-action-ink: #0b0d11;
+        --p-inv-bg: #1b4488; --p-inv-surface: #22509c; --p-inv-ink: #f3f5ef; --p-inv-muted: #e1e8f5;
+        --p-inv-accent: #d4ec3a; --p-inv-accent-ink: #0b0d11; --p-inv-action: #d4ec3a; --p-inv-action-ink: #0b0d11;
+        --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+        --font-text: "Hanken Grotesk", system-ui, sans-serif;
+        --display-weight: 800;
+        --display-tracking: 0;
+        --display-tracking-xl: 0;
+      }
+    </style>
+    <link rel="stylesheet" href="/site.css" />
+    <!-- the hero's one entrance on load (kit motion.js) -->
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  </head>
+  <body class={bodyClass}>
+    <slot />
+    <script is:inline type="module" src="/assets/system.js"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/layout/layout.js"></script>
+  </body>
+</html>
