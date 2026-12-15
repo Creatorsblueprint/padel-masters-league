@@ -3,10 +3,56 @@
 // The kit files in /public/assets come from the taste-skill design system: don't edit them, override in /site.css.
 import { site } from '../content/site.js';
 
-const { title = site.title, description = site.description, bodyClass = '', noindex = false } = Astro.props;
+// structuredData: the home page passes it, so the JSON-LD below is printed once, on the page it describes.
+const { title = site.title, description = site.description, bodyClass = '', noindex = false, structuredData = false } = Astro.props;
 // Absolute URLs from astro.config.mjs `site` (https://padelmastersleague.ae).
-const ogImage = new URL('/share.jpg', Astro.site).href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const home = new URL('/', Astro.site).href;
+// The link-preview card (WhatsApp, LinkedIn, X...). A new file name for a new picture, so their caches refresh.
+const share = {
+  url: new URL('/share-hero-1200x630.jpg', Astro.site).href,
+  width: 1200,
+  height: 630,
+  alt: 'Padel Masters League in large white letters over two padel players shaking hands on a dark court',
+};
+
+// Structured data for search engines (schema.org): the league as a sports organisation, and the league
+// itself as a sports event in Dubai that the organisation runs.
+// TODO(client): add "startDate" and "endDate" to the event (ISO dates, e.g. "2027-02-04") once the dates
+// are confirmed. Google shows an event in its event results only when it has a start date.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SportsOrganization',
+      '@id': `${home}#organization`,
+      name: site.name,
+      url: home,
+      logo: new URL('/favicon.svg', Astro.site).href,
+      image: share.url,
+      email: site.email,
+      sport: 'Padel',
+      areaServed: { '@type': 'City', name: 'Dubai' },
+    },
+    {
+      '@type': 'SportsEvent',
+      '@id': `${home}#league`,
+      name: site.name,
+      description: site.description,
+      url: home,
+      image: share.url,
+      sport: 'Padel',
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: 'Dubai',
+        address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
+      },
+      organizer: { '@id': `${home}#organization` },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="en" data-tone="dark" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
@@ -16,17 +62,21 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={share.url} />
+    <meta property="og:image:width" content={String(share.width)} />
+    <meta property="og:image:height" content={String(share.height)} />
+    <meta property="og:image:alt" content={share.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={share.alt} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0b0d11" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <link rel="sitemap" href="/sitemap.xml" />
-    <meta name="site-kind" content="other" />
-    <meta name="page-type" content="service" />
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

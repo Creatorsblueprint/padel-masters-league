@@ -28,7 +28,7 @@ export const site = {
   joinAction: 'Join the league',
 
   hero: {
-    lead: 'Eight teams, 28 fixtures, four days in Dubai. The top four play for the title.',
+    lead: 'An eight-team padel league in Dubai: 28 fixtures over four days, and the top four play for the title.',
     secondary: { label: 'See the schedule', href: '#path' },
     // full-bleed photo: landscape on wide screens, a tighter portrait crop on phones
     image: {
