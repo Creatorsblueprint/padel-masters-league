@@ -31,7 +31,8 @@ const img = (id, w) => `/img/${id}-${w}.webp`;
   </header>
 
   <main id="top">
-    <section class="hero hero--court" data-enter aria-labelledby="hero-h">
+    <!-- data-enter="off": the hero runs its own load sequence (site.css, "Hero load"), not the kit's -->
+    <section class="hero hero--court" data-enter="off" aria-labelledby="hero-h">
       <picture class="hero__bg">
         <source media="(max-width: 639px)" srcset={hero.image.phone} sizes="100vw" />
         <img src={hero.image.src} srcset={hero.image.srcset} sizes="100vw" alt={hero.image.alt}
@@ -40,7 +41,7 @@ const img = (id, w) => `/img/${id}-${w}.webp`;
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero-text hero-court">
-          <h1 id="hero-h" class="hero-court__title"><span>Padel Masters</span> <span>League</span></h1>
+          <h1 id="hero-h" class="hero-court__title"><span class="hl"><span class="hl__in">Padel Masters</span></span> <span class="hl"><span class="hl__in">League</span></span></h1>
           <div class="hero-court__foot">
             <div class="hero-court__copy">
               <p class="hero__lead">{hero.lead}</p>
@@ -68,7 +69,7 @@ const img = (id, w) => `/img/${id}-${w}.webp`;
         <div class="bento numbers">
           {league.figures.map((f, i) => (
             <div class={`tile tile--${['accent', 'plain', 'court', 'plain'][i]} numbers__${'abcd'[i]}`}>
-              <p class="tile__value">{f.value}</p>
+              <p class="tile__value" data-m-count="1400">{f.value}</p>
               <p class="tile__label">{f.label}</p>
             </div>
           ))}
@@ -130,7 +131,7 @@ const img = (id, w) => `/img/${id}-${w}.webp`;
          CSS only; the loop pauses on hover, focus or its button, and rests under reduced motion. -->
     <section class="section gallery" id="gallery" aria-labelledby="gallery-h">
       <div class="gallery__wrap">
-        <h2 id="gallery-h" class="sr-only">{gallery.title}</h2>
+        <h2 id="gallery-h" class="gallery__title">{gallery.title}</h2>
         <div class="drift" data-drift>
           {gallery.columns.map((col, i) => (
             <div class={`drift__col${i % 2 ? ' drift__col--down' : ''}`} style={`--drift-dur: ${[56, 70, 62, 76][i]}s`}>
@@ -153,6 +154,7 @@ const img = (id, w) => `/img/${id}-${w}.webp`;
     <!-- MATCH RULES: the three that matter most; the rest behind "Full rules" -->
     <section class="section rules" id="rules" aria-labelledby="rules-h">
       <div class="wrap rules-wrap">
+        <div class="rules__text">
         <h2 id="rules-h">{rules.title}</h2>
         <ul class="rules__top">
           {rules.top.map((r) => <li class="tile tile--plain"><span class="rules__name">{r.name}</span><span class="rules__value">{r.value}</span></li>)}
@@ -163,6 +165,11 @@ const img = (id, w) => `/img/${id}-${w}.webp`;
             {rules.more.map((r) => <li><span class="rules__name">{r.name}</span><span class="rules__value">{r.value}</span></li>)}
           </ul>
         </details>
+        </div>
+        <div class="bento__photo rules__photo">
+          <img src={rules.photo.src} srcset={rules.photo.srcset} sizes="(min-width: 1024px) 55vw, 100vw"
+            width="1600" height="1000" alt={rules.photo.alt} loading="lazy" data-source="stand-in" data-subject="padel court" />
+        </div>
       </div>
     </section>
 
@@ -218,6 +225,12 @@ const img = (id, w) => `/img/${id}-${w}.webp`;
 
   <footer class="site-foot">
     <div class="wrap">
+      <ul class="site-foot__strip">
+        {site.footerPhotos.map(([id, alt]) => (
+          <li class="bento__photo"><img src={img(id, 480)} srcset={`${img(id, 240)} 240w, ${img(id, 480)} 480w`} sizes="(min-width: 1024px) 240px, 33vw"
+            width="480" height="480" alt={alt} loading="lazy" data-source="stand-in" data-subject="padel" /></li>
+        ))}
+      </ul>
       <p class="site-foot__mark" aria-hidden="true">Padel Masters League</p>
       <div class="site-foot__row">
         <nav class="site-foot__links" aria-label="Footer">
@@ -253,6 +266,23 @@ const img = (id, w) => `/img/${id}-${w}.webp`;
         d.toggleAttribute('data-paused', paused);
       });
       new IntersectionObserver(([e]) => d.classList.toggle('is-live', e.isIntersecting)).observe(d);
+    })();
+    // each section's title and tiles fade up in turn the first time it comes into view (CSS: "Reveal").
+    // html.rv is set in the head; without this script nothing waits.
+    (() => {
+      const html = document.documentElement;
+      if (!html.classList.contains('rv')) return;
+      const pick = '.sec-head, .numbers__head, .tile, .bento__photo, .team, .path__title, .path__step, .gallery__title, .drift, .rules__text > *, .contact__text > *';
+      const secs = [...document.querySelectorAll('main > section.section, .site-foot')];
+      secs.forEach((sec) => sec.querySelectorAll(pick).forEach((el, i) => {
+        if (el.parentElement.closest('[data-rv]')) return;
+        el.setAttribute('data-rv', ''); el.style.setProperty('--i', Math.min(i, 10));
+      }));
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in'); io.unobserve(e.target);
+      }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      secs.forEach((sec) => io.observe(sec));
     })();
   </script>
 </Base>

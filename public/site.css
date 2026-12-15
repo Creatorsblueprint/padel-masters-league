@@ -302,3 +302,97 @@ main > section.section.rules { height: auto; min-height: 0; padding-bottom: 0; }
   .tiebreaks li { font-size: 14px; white-space: nowrap; }
   .tiebreaks li::before { width: 22px; }
 }
+
+/* ═══════════ Polish round: gaps ═══════════ */
+
+/* Match rules: the text left, a wide court photo right, so the section has no empty half */
+.rules-wrap { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+.rules__text { grid-column: 1 / span 6; display: grid; gap: var(--s-4); align-content: start; }
+.rules__photo { grid-column: 7 / -1; min-height: 360px; }
+.rules__photo img { object-position: 50% 55%; }
+.rules__top { grid-template-columns: 1fr; gap: var(--s-2); }
+.rules__top li { grid-template-columns: 13rem 1fr; align-items: baseline; gap: var(--s-4); padding: var(--s-4) var(--s-5); }
+
+/* the gallery's small title, on the page's left edge */
+.gallery__wrap { display: flex; flex-direction: column; gap: var(--s-4); }
+.gallery__title { padding-inline: calc(var(--gut) - var(--s-3)); }
+.gallery .drift { flex: 1 1 0; height: auto; }
+
+/* the final four: the semis straight under the title, the Final filling the rest */
+.final-four { display: flex; flex-direction: column; gap: var(--s-3); }
+.final-four__semis { grid-template-columns: 1fr 1fr; align-content: start; }
+.final-four .final-four__final { flex: 1 1 auto; align-self: stretch; display: flex; align-items: flex-end; min-height: 72px; font-size: clamp(40px, 4vw, 64px); }
+
+/* the footer: a strip of small photos above the wordmark (Padel Social footer) */
+.site-foot__strip { list-style: none; margin: 0 0 var(--s-7); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-3); }
+.site-foot__strip li { aspect-ratio: 1; }
+.site-foot__mark { font-size: min(240px, calc(min(100vw - 2 * var(--gut), var(--container)) / 8.6)); }
+
+/* the path's line runs on across the gaps between steps */
+.path__step { border-top: 0; }
+.path__step::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: rgb(255 255 255 / 0.35); transform-origin: left center; }
+.path__step:last-child::after { background: var(--accent); }
+.path__step::before { z-index: 1; }
+@media (min-width: 1024px) { .path__step:not(:last-child)::after { right: calc(-1 * var(--s-5)); } }
+
+@media (max-width: 1023px) {
+  .rules__text, .rules__photo { grid-column: 1 / -1; }
+  .rules__photo { min-height: 0; height: 320px; }
+}
+@media (max-width: 639px) {
+  .rules__photo { height: 220px; }
+  .rules__top li { grid-template-columns: 1fr; gap: var(--s-1); padding: var(--s-4); }
+  .gallery__title { padding-inline: calc(var(--gut) - var(--s-2)); }
+  .final-four__semis { grid-template-columns: 1fr; }
+  .site-foot__strip { gap: var(--s-2); margin-bottom: var(--s-6); }
+  .site-foot__strip li { border-radius: var(--r-md); }
+}
+
+/* ═══════════ Polish round: motion ═══════════
+   All of it waits for html.rv (set in the head): off under prefers-reduced-motion, and off without script */
+
+/* Hero load: the photo settles from 1.08 to 1 over 1.5s while the name rises line by line out of a mask;
+   then the words, the buttons and the inset card fade up */
+@keyframes hero-zoom { from { scale: 1.08; } to { scale: 1; } }
+@keyframes hl-rise { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-court__title .hl { display: inline-block; overflow: clip; padding-block: 0.1em; margin-block: -0.1em; vertical-align: top; }
+.hero-court__title .hl__in { display: inline-block; }
+html.rv .hero--court .hero__bg img { animation: hero-zoom 1500ms cubic-bezier(.22, 1, .36, 1) both; }
+html.rv .hero-court__title .hl__in { animation: hl-rise 900ms cubic-bezier(.22, 1, .36, 1) both; }
+html.rv .hero-court__title .hl:nth-child(1) .hl__in { animation-delay: 250ms; }
+html.rv .hero-court__title .hl:nth-child(2) .hl__in { animation-delay: 420ms; }
+html.rv .hero-court__copy .hero__lead { animation: fade-up 700ms ease 1150ms both; }
+html.rv .hero-court__copy .btn-row { animation: fade-up 700ms ease 1300ms both; }
+html.rv .hero-court__card { animation: fade-up 800ms ease 1450ms both; }
+
+/* Reveal: each section's title and tiles fade up in turn, once, as the section comes into view */
+html.rv [data-rv] { opacity: 0; transform: translateY(18px);
+  transition: opacity 700ms ease calc(var(--i, 0) * 80ms), transform 800ms cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 80ms); }
+html.rv .is-in [data-rv] { opacity: 1; transform: none; }
+html.rv .team[data-rv] { transition: opacity 700ms ease calc(var(--i, 0) * 80ms), transform 800ms cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 80ms),
+  translate 250ms cubic-bezier(.22, 1, .36, 1), background-color 250ms ease; }
+
+/* The path: the line draws left to right step by step, each dot lands as the line reaches it,
+   and the Final's dot pulses yellow once */
+.path__step:nth-child(1) { --n: 0; } .path__step:nth-child(2) { --n: 1; } .path__step:nth-child(3) { --n: 2; } .path__step:nth-child(4) { --n: 3; }
+@keyframes dot-pulse { from { box-shadow: 0 0 0 0 rgb(212 236 58 / 0.75); } to { box-shadow: 0 0 0 18px rgb(212 236 58 / 0); } }
+html.rv #path .path__step::after { transform: scaleX(0); transition: transform 550ms cubic-bezier(.65, 0, .35, 1) calc(400ms + var(--n) * 450ms); }
+html.rv #path .path__step::before { scale: 0; transition: scale 350ms cubic-bezier(.34, 1.56, .64, 1) calc(350ms + var(--n) * 450ms); }
+html.rv #path.is-in .path__step::after { transform: none; }
+html.rv #path.is-in .path__step::before { scale: 1; }
+html.rv #path.is-in .path__step:last-child::before { animation: dot-pulse 1100ms ease-out 2200ms 1; }
+
+/* Hover: team tiles lift and their code turns yellow; gallery photos scale a touch, like the bento photos */
+.team { transition: translate 250ms cubic-bezier(.22, 1, .36, 1), background-color 250ms ease; }
+.team__code { transition: color 250ms ease; }
+.team:hover { background: rgb(11 13 17 / 0.36); }
+.team:hover .team__code { color: var(--accent); }
+.drift__track img { transition: transform 450ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .team:hover { translate: 0 -4px; }
+  .drift__track img:hover { transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento__photo:hover img, .hero-court__card:hover img { transform: none; }
+}

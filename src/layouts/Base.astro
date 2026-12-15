@@ -47,8 +47,9 @@ const ogImage = new URL('/share.jpg', Astro.site).href;
       }
     </style>
     <link rel="stylesheet" href="/site.css" />
-    <!-- the hero's one entrance on load (kit motion.js) -->
-    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <!-- html.rv turns on the page's motion: the hero's load sequence and the section reveals (site.css). Off under reduced
+         motion, and in headless screenshot runs unless the URL has ?live, so a still shows the finished page -->
+    <script is:inline>document.documentElement.classList.add('m-enter');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(!/HeadlessChrome/.test(navigator.userAgent)||/[?&]live/.test(location.search)))document.documentElement.classList.add('rv');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   </head>
   <body class={bodyClass}>
     <slot />

@@ -102,9 +102,9 @@ export const site = {
   gallery: {
     title: 'On court.',
     columns: [
-      [['d-serve', 'A player serves, the ball high above the net'], ['d-four', 'Four women stand ready on an indoor court'], ['d-wrist', 'A player holds a racket low beside two balls on a green court']],
+      [['d-serve', 'A player serves, the ball high above the net'], ['d-four', 'Four women stand ready on an indoor court'], ['d-return', 'A woman in black plays a backhand on a dark blue indoor court']],
       [['d-net', 'A woman walks to the net on an indoor court'], ['d-court', 'A man in black plays a low backhand on a blue court'], ['d-rackets', 'A yellow and black racket and two balls on a blue court']],
-      [['d-moody', 'A woman waits to serve, seen through the court fence'], ['d-lights', 'A racket and balls at the net under floodlights'], ['d-forehand', 'A woman plays a forehand on an indoor court']],
+      [['d-match', 'A player in a red and black shirt waits at the net on a blue court'], ['d-lights', 'A racket and balls at the net under floodlights'], ['d-forehand', 'A woman plays a forehand on an indoor court']],
       [['d-balls', 'A woman reaches up beside a spread of balls on court'], ['d-mono', 'A player bounces a ball on his racket, in black and white'], ['d-grip', 'Two players hold their rackets at the net']],
     ],
   },
@@ -112,6 +112,10 @@ export const site = {
   // On-court rules (PDF p.5): the three that matter most, the rest behind "Full rules".
   rules: {
     title: 'Match rules.',
+    photo: {
+      src: '/img/rules-court-1600.webp', srcset: '/img/rules-court-960.webp 960w, /img/rules-court-1600.webp 1600w',
+      alt: 'The net across a blue padel court, glass walls behind',
+    },
     top: [
       { name: 'Group matches', value: 'One set to six, tie-break at 6–6' },
       { name: 'Star Point', value: 'One deciding point at 40–40' },
@@ -147,6 +151,15 @@ export const site = {
     text: 'Teams, the draw, the venue, sponsorship or press: one address for everything, and a reply from the organisers.',
   },
 
+  // The strip of small photos above the footer's wordmark (Padel Social footer).
+  footerPhotos: [
+    ['f-fence', 'A padel racket hanging on the court fence'],
+    ['f-ready', 'A player in white and yellow waits for the ball, racket up'],
+    ['f-hand', 'A hand holds an orange padel racket against the glass'],
+    ['f-duo', 'A player in white waits for the ball, racket low'],
+    ['f-club', 'A player in white smiles on a busy indoor court'],
+  ],
+
   credit: { label: 'Built by Daydream', url: 'https://daydream.ae' },
 
   // Stand-in photos (shown on /credits). Free licences; credit not required but given.
@@ -167,9 +180,15 @@ export const site = {
     { by: 'Anhelina Vasylyk', source: 'Pexels', page: 'https://www.pexels.com/photo/35248481/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
     { by: 'Anhelina Vasylyk', source: 'Pexels', page: 'https://www.pexels.com/photo/35248501/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
     { by: 'Critical Smith', source: 'Pexels', page: 'https://www.pexels.com/photo/32896996/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
-    { by: 'Gabriel Martin', source: 'Unsplash', page: 'https://unsplash.com/photos/iLBogzzUhrU', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
     { by: 'Vincenzo Morelli', source: 'Unsplash', page: 'https://unsplash.com/photos/aYTK2HNocNw', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
-    { by: 'Oliver Sjöström', source: 'Unsplash', page: 'https://unsplash.com/photos/sZKLku0YnFM', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
+    { by: 'Anhelina Vasylyk', source: 'Pexels', page: 'https://www.pexels.com/photo/35248475/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
+    { by: 'Oskar Hagberg', source: 'Unsplash', page: 'https://unsplash.com/photos/3sSbRisCnmE', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
+    { by: 'Filipp Romanovski', source: 'Unsplash', page: 'https://unsplash.com/photos/p6KryMLgqz8', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
+    { by: 'Ivan Hernández Cuevas', source: 'Pexels', page: 'https://www.pexels.com/photo/37978999/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
+    { by: 'Manuel Pappacena', source: 'Unsplash', page: 'https://unsplash.com/photos/zTwzxr4BbTA', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
+    { by: 'Ivan Hernández Cuevas', source: 'Pexels', page: 'https://www.pexels.com/photo/38091066/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
+    { by: 'Ivan Hernández Cuevas', source: 'Pexels', page: 'https://www.pexels.com/photo/38031043/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
+    { by: 'Cristian Camilo Estrada', source: 'Pexels', page: 'https://www.pexels.com/photo/35261961/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
   ],
 };
 
