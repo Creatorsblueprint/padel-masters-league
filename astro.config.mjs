@@ -4,6 +4,5 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   output: 'static',
-  // TODO: set to the real domain once confirmed (used for canonical/OG URLs)
-  site: 'https://padelmastersleague.example',
+  site: 'https://padelmastersleague.ae',
 });

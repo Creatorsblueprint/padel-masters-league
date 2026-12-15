@@ -16,14 +16,16 @@ export const site = {
   description:
     'Eight teams, 28 fixtures and four days of padel in Dubai. A full round-robin, the top four to the semi-finals and one title.',
 
-  // TODO(client): the real contact address. While it ends in .example the page
-  // shows only the "Email the league" button, never the address itself.
-  email: 'hello@padelmastersleague.example',
-  // TODO(client): set once the domain is confirmed (also in astro.config.mjs).
-  domain: null,
+  // ⚠ TO CONFIRM: the league's contact address. Filler until the team confirms it.
+  // Every email link on the site (nav, join, contact, footer) is built from this one line.
+  email: 'info@padelmastersleague.ae',
+  // The site's domain (also set as `site` in astro.config.mjs).
+  domain: 'padelmastersleague.ae',
 
-  // Main action: the same words in the nav, the hero and the closing section.
+  // The contact button (contact section, footer).
   mainAction: 'Email the league',
+  // The join button (nav, hero and the Join section). Opens a pre-filled email: see `joinEmail` below.
+  joinAction: 'Join the league',
 
   hero: {
     lead: 'Eight teams, 28 fixtures, four days in Dubai. The top four play for the title.',
@@ -142,6 +144,30 @@ export const site = {
     ],
   },
 
+  // JOIN THE LEAGUE: no form. The button opens the visitor's email app with this message filled in.
+  join: {
+    title: 'Join the league.',
+    line: "Players, captains and sponsors: send us a message and we'll get back to you.",
+    // shown under the button, before the address, for people whose email app doesn't open
+    fallback: 'Email app not opening? Write to',
+    photo: {
+      src: '/img/join-1600.webp', srcset: '/img/join-960.webp 960w, /img/join-1600.webp 1600w',
+      alt: 'A player in a blue shirt reaches for a backhand on a dark court',
+    },
+    subject: "I'd like to join the Padel Masters League",
+    // one entry per line; empty strings are blank lines
+    body: [
+      "Hi, I'd like to join the Padel Masters League.",
+      '',
+      'Name:',
+      'Phone:',
+      'Joining as (player / team captain / sponsor):',
+      'Playing level:',
+      '',
+      'Thanks!',
+    ],
+  },
+
   contact: {
     title: 'Questions about the league?',
     photo: {
@@ -153,11 +179,11 @@ export const site = {
 
   // The strip of small photos above the footer's wordmark (Padel Social footer).
   footerPhotos: [
-    ['f-fence', 'A padel racket hanging on the court fence'],
-    ['f-ready', 'A player in white and yellow waits for the ball, racket up'],
-    ['f-hand', 'A hand holds an orange padel racket against the glass'],
-    ['f-duo', 'A player in white waits for the ball, racket low'],
-    ['f-club', 'A player in white smiles on a busy indoor court'],
+    ['f-toss', 'A player tosses the ball high to serve, black background'],
+    ['f-racket', 'A blue padel racket held low at the hip'],
+    ['f-step', 'A player steps in to a low ball on a blue court'],
+    ['f-ball', 'A ball rolls across the court line beside a player'],
+    ['f-lines', 'A padel racket lying on the blue court by a white line'],
   ],
 
   credit: { label: 'Built by Daydream', url: 'https://daydream.ae' },
@@ -183,12 +209,8 @@ export const site = {
     { by: 'Vincenzo Morelli', source: 'Unsplash', page: 'https://unsplash.com/photos/aYTK2HNocNw', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
     { by: 'Anhelina Vasylyk', source: 'Pexels', page: 'https://www.pexels.com/photo/35248475/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
     { by: 'Oskar Hagberg', source: 'Unsplash', page: 'https://unsplash.com/photos/3sSbRisCnmE', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
-    { by: 'Filipp Romanovski', source: 'Unsplash', page: 'https://unsplash.com/photos/p6KryMLgqz8', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
+    { by: 'Ivan Hernández Cuevas', source: 'Pexels', page: 'https://www.pexels.com/photo/38347564/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
     { by: 'Ivan Hernández Cuevas', source: 'Pexels', page: 'https://www.pexels.com/photo/37978999/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
-    { by: 'Manuel Pappacena', source: 'Unsplash', page: 'https://unsplash.com/photos/zTwzxr4BbTA', licence: 'Unsplash License', licenceUrl: 'https://unsplash.com/license' },
-    { by: 'Ivan Hernández Cuevas', source: 'Pexels', page: 'https://www.pexels.com/photo/38091066/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
-    { by: 'Ivan Hernández Cuevas', source: 'Pexels', page: 'https://www.pexels.com/photo/38031043/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
-    { by: 'Cristian Camilo Estrada', source: 'Pexels', page: 'https://www.pexels.com/photo/35261961/', licence: 'Pexels License', licenceUrl: 'https://www.pexels.com/license/' },
   ],
 };
 
@@ -199,4 +221,21 @@ export const nav = [
   { label: 'Teams', href: '#teams' },
   { label: 'Rules', href: '#rules' },
   { label: 'Table', href: '#table' },
+  { label: 'Join', href: '#join' },
 ];
+
+// ─────────────────────────────────────────────────────────────
+//  EMAIL LINKS. Every email link on the site is built here from `site.email`,
+//  so changing that one address changes the nav, join, contact and footer links.
+//  Subject and body are percent-encoded; line breaks are sent as CRLF (%0D%0A),
+//  which every mail app (Gmail, Outlook, Apple Mail) reads as a new line.
+// ─────────────────────────────────────────────────────────────
+// strict encoding: also escapes ' ( ) ! * so no mail app misreads them
+const enc = (t) => encodeURIComponent(t).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+const mailto = (subject, lines = []) => {
+  const q = [`subject=${enc(subject)}`];
+  if (lines.length) q.push(`body=${enc(lines.join('\r\n'))}`);
+  return `mailto:${site.email}?${q.join('&')}`;
+};
+export const contactEmail = mailto('Padel Masters League');
+export const joinEmail = mailto(site.join.subject, site.join.body);

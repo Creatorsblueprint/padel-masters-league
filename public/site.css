@@ -396,3 +396,58 @@ html.rv #path.is-in .path__step:last-child::before { animation: dot-pulse 1100ms
 @media (prefers-reduced-motion: reduce) {
   .bento__photo:hover img, .hero-court__card:hover img { transform: none; }
 }
+
+/* ── Numbers → path gap ──────────────────────────────────────────
+   Both sections sit on the same black ground and the path opens on a photo card,
+   not a heading, so its nav-clearing top padding read as an empty black band.
+   The card now sits the normal 20 + 20px below the numbers; the nav is cleared by
+   scroll-margin instead, and the section is one nav shorter so card + nav still
+   fill exactly one screen when "Schedule" is clicked. */
+main > section.section#path {
+  padding-top: 20px;
+  scroll-margin-top: var(--nav);
+  height: calc(100svh - var(--nav));
+  min-height: 0;
+}
+@media (max-width: 639px) {
+  main > section.section#path { padding-top: 24px; height: auto; min-height: calc(100svh - var(--nav)); }
+}
+
+/* ── Join the league ─────────────────────────────────────────────
+   The name set big across the wrap, then one bento row: a court-blue panel with the
+   line, the big yellow button and the written-out address; the photo beside it.
+   Panel left / photo right, so it alternates with the contact section that follows. */
+.join-wrap { gap: var(--s-5); }
+.section h2.join__title { font-size: min(168px, calc(min(100vw - 2 * var(--gut), var(--container)) / 7.4)); line-height: 0.86; white-space: nowrap; }
+.join { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+.join__panel { grid-column: 1 / span 5; background: var(--p-inv-bg); color: #fff; padding: var(--s-6); gap: var(--s-6); }
+.join__line { margin: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; max-width: 20ch; }
+.join__act { display: grid; gap: var(--s-4); justify-items: start; }
+.join__btn.btn--big { --btn-h: 64px; font-size: 18px; padding-inline: var(--s-7); }
+.join__fallback { margin: 0; font-size: 14px; color: var(--p-inv-muted); }
+.join__fallback a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.join__fallback a:hover { color: var(--accent); }
+.join__photo { grid-column: 6 / -1; min-height: 0; }
+.join__photo img { object-position: 35% 55%; }
+
+@media (max-width: 1023px) {
+  .join__panel { grid-column: 1 / span 6; }
+  .join__photo { grid-column: 7 / -1; }
+}
+@media (max-width: 639px) {
+  .section h2.join__title { font-size: clamp(56px, 19vw, 96px); white-space: normal; }
+  .join { flex: none; grid-template-columns: 1fr; }
+  .join__panel, .join__photo { grid-column: 1 / -1; }
+  .join__panel { padding: var(--s-5); }
+  .join__photo { height: 240px; }
+  .join__act { justify-items: stretch; }
+  .join__btn.btn--big { padding-inline: var(--s-5); }
+  .join__fallback a { overflow-wrap: anywhere; }
+}
+/* join: the line carries the panel, the button is the biggest on the page */
+.join__line { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.12; max-width: 17ch; font-weight: 500; letter-spacing: -0.01em; }
+.join__btn.btn--big { --btn-h: 72px; font-size: 20px; padding-inline: var(--s-8); }
+@media (max-width: 639px) {
+  .join__line { font-size: 24px; }
+  .join__btn.btn--big { --btn-h: 60px; font-size: 18px; padding-inline: var(--s-5); }
+}
