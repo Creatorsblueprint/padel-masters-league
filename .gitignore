@@ -11,5 +11,5 @@ docs/
 shots/
 .claude/
 
-# Upload packages for Hostinger
+# Old upload packages, not for the repo
 deploy/

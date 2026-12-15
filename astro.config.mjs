@@ -1,5 +1,5 @@
 // Static build: `npm run build` outputs plain files to /dist,
-// which can be uploaded straight to Hostinger's public_html.
+// published by GitHub Pages (.github/workflows/deploy.yml).
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({

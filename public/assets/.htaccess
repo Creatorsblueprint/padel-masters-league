@@ -1,5 +1,0 @@
-# Long cache: one year. These files change only when renamed, so a
-# replaced photo needs a new file name (e.g. hero-1600-v2.webp) to show at once.
-<IfModule mod_headers.c>
-  Header set Cache-Control "public, max-age=31536000"
-</IfModule>

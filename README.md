@@ -17,17 +17,18 @@ npm install
 npm run dev      # http://localhost:4321
 ```
 
-## Deploy (Hostinger)
+## Deploy (GitHub Pages)
+
+Every push to `main` builds the site and publishes it (`.github/workflows/deploy.yml`).
+The domain is registered on Hostinger; its DNS points to GitHub Pages
+(four A records for `@`, a CNAME for `www`). `public/CNAME` holds the custom domain.
 
 ```bash
-npm run build    # outputs static files to dist/
+npm run build    # the same build locally, into dist/
 ```
-
-Upload the **contents** of `dist/` to the domain's `public_html` folder in Hostinger (File Manager or FTP).
 
 ## Open questions (waiting on client)
 
-- Final name and domain
 - Registration method (on-site form → email / Zoho / Sheet, or external link)
 - English only or Arabic too
 - Logo and brand colours
