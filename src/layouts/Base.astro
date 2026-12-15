@@ -3,7 +3,7 @@
 // The kit files in /public/assets come from the taste-skill design system: don't edit them, override in /site.css.
 import { site } from '../content/site.js';
 
-const { title = site.title, description = site.description, bodyClass = '' } = Astro.props;
+const { title = site.title, description = site.description, bodyClass = '', noindex = false } = Astro.props;
 // Absolute URLs from astro.config.mjs `site` (https://padelmastersleague.ae).
 const ogImage = new URL('/share.jpg', Astro.site).href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -23,7 +23,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0b0d11" />
-    <link rel="canonical" href={pageUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <link rel="sitemap" href="/sitemap.xml" />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="service" />

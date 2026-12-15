@@ -10,3 +10,6 @@ docs/
 .taste-skill/
 shots/
 .claude/
+
+# Upload packages for Hostinger
+deploy/

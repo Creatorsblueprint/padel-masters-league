@@ -451,3 +451,41 @@ main > section.section#path {
   .join__line { font-size: 24px; }
   .join__btn.btn--big { --btn-h: 60px; font-size: 18px; padding-inline: var(--s-5); }
 }
+
+/* ── Checkpoint 3: one section per screen on desktop, with scroll snap ───────────
+   Every section is already one screen tall on desktop except Match rules, which now
+   fills the screen too: the three rule tiles share the height, the photo stretches.
+   Snap is "proximity": the page settles on a section when you stop near its top, but
+   never fights a trackpad, the keyboard or a long section (open "Full rules").
+   Desktop only (1024px wide and 640px tall and up); phones scroll freely. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  html { scroll-snap-type: y proximity; }
+  main > section { scroll-snap-align: start; }
+  .site-foot { scroll-snap-align: end; }
+
+  main > section.section.rules { min-height: 100svh; padding-bottom: 20px; display: flex; flex-direction: column; }
+  .rules-wrap { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr); }
+  .rules__text { grid-template-rows: auto 1fr auto; align-content: stretch; }
+  .rules__top { grid-auto-rows: minmax(0, 1fr); }
+  .rules__top li { align-items: center; }
+  .rules__photo { min-height: 0; height: auto; }
+}
+@media (min-width: 1024px) and (min-height: 640px) {
+  /* tall rule tiles read like the number tiles: the name big at the top, the detail at the foot */
+  .rules__top li { grid-template-columns: 1fr; align-content: space-between; align-items: start; gap: var(--s-4); padding: var(--s-5); }
+  .rules__top .rules__name { font-size: clamp(32px, 3.2vw, 48px); }
+  .rules__top .rules__value { font-size: 17px; }
+}
+
+/* ── 404 page ── */
+main > section.section.notfound { min-height: 100svh; height: auto; display: flex; flex-direction: column; }
+.notfound__wrap { flex: 1 1 auto; display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: stretch; }
+.notfound__text { grid-column: 1 / span 6; display: grid; gap: var(--s-5); align-content: end; justify-items: start; padding-bottom: var(--s-6); }
+.notfound__title { margin: 0; font: var(--display-weight) clamp(64px, 9vw, 150px)/0.86 var(--font-display); text-transform: uppercase; }
+.notfound__text p { margin: 0; color: var(--muted); max-width: 38ch; font-size: 18px; }
+.notfound__photo { grid-column: 7 / -1; min-height: 320px; }
+@media (max-width: 1023px) {
+  .notfound__text, .notfound__photo { grid-column: 1 / -1; }
+  .notfound__photo { min-height: 0; height: 280px; order: -1; }
+  .notfound__text { align-content: start; padding-bottom: 0; }
+}

@@ -1,0 +1,34 @@
+# Padel Masters League on Hostinger (Apache / LiteSpeed).
+# Lives in public/ so every build copies it to dist/ and so into public_html.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ── One address: https and no www ─────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://padelmastersleague.ae%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ── Custom 404 ────────────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ── Caching ───────────────────────────────────────────────────
+# HTML: short, so a new upload shows within minutes.
+# site.css, sitemap, robots: an hour.
+# /img and /assets have their own .htaccess with a one-year cache.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|xml|txt|svg|jpg)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+
+# Compress text files
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/xml application/xml text/plain image/svg+xml
+</IfModule>
